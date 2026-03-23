@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Palm Terrace — Fine Dining in Midrand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tenor+Sans&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #F5EFE0;
+      --warm-white: #FDFAF4;
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #9A7A2E;
+      --deep-green: #1A2E1F;
+      --forest: #243B28;
+      --sage: #4A6B50;
+      --sage-light: #7A9E7E;
+      --charcoal: #1C1C1A;
+      --text-dark: #2A2A28;
+      --text-muted: #7A7A72;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 80px;
+      background: rgba(26,46,31,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled { height: 64px; background: rgba(26,46,31,0.98); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-logo span { font-style: italic; color: var(--cream); }
+
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: all 0.3s;
+      cursor: pointer;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active-link {
+      opacity: 1; color: var(--gold); border-bottom-color: var(--gold);
+    }
+
+    .nav-reserve {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--deep-green);
+      background: var(--gold);
+      padding: 10px 24px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .nav-reserve:hover { background: var(--gold-light); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px; background: var(--cream);
+      transition: all 0.3s;
+    }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none; position: fixed; top: 80px; left: 0; right: 0; bottom: 0;
+      background: var(--deep-green); z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--cream);
+      text-decoration: none; letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ── SECTION UTILS ── */
+    .section-label {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section-label::before, .section-label::after {
+      content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    .section-label::before { display: none; }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300; line-height: 1.15;
+    }
+
+    /* ────────────────────────────── HOME PAGE ────────────────────────────── */
+    #page-home {}
+
+    /* HERO */
+    .hero {
+      height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(26,46,31,0.82) 0%, rgba(36,59,40,0.65) 50%, rgba(26,46,31,0.88) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+
+    .hero-overlay-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 0 24px;
+      animation: fadeUp 1.4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 24px; opacity: 0;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 300; color: var(--cream);
+      line-height: 1; letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      opacity: 0; animation: fadeUp 1s 0.5s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 300; font-style: italic;
+      color: rgba(245,239,224,0.7);
+      margin-bottom: 48px;
+      opacity: 0; animation: fadeUp 1s 0.7s ease both;
+    }
+    .hero-location {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--sage-light);
+      margin-bottom: 48px;
+      opacity: 0; animation: fadeUp 1s 0.85s ease both;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 1s 1s ease both;
+    }
+    .btn-primary {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      background: var(--gold); color: var(--deep-green);
+      padding: 16px 40px; border: none; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      background: transparent; color: var(--cream);
+      padding: 16px 40px; border: 1px solid rgba(245,239,224,0.4); cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeUp 1s 1.4s ease both;
+      cursor: pointer;
+    }
+    .hero-scroll span {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.58rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: rgba(245,239,224,0.5);
+    }
+    .scroll-line {
+      width: 1px; height: 50px; background: var(--gold);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(0.6); }
+    }
+
+    /* INTRO STRIP */
+    .intro-strip {
+      background: var(--deep-green);
+      padding: 60px 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+      flex-wrap: wrap;
+    }
+    .intro-strip-item {
+      text-align: center; flex: 1; min-width: 160px;
+    }
+    .intro-strip-item .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300; color: var(--gold);
+      line-height: 1;
+    }
+    .intro-strip-item .lbl {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--sage-light);
+      margin-top: 8px;
+    }
+    .intro-strip-divider {
+      width: 1px; height: 60px; background: rgba(201,168,76,0.25);
+    }
+
+    /* ABOUT SECTION */
+    .about-section {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      min-height: 620px;
+    }
+    .about-image {
+      position: relative; overflow: hidden;
+    }
+    .about-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .about-image:hover img { transform: scale(1.04); }
+    .about-image-badge {
+      position: absolute; bottom: 40px; right: -1px;
+      background: var(--gold); color: var(--deep-green);
+      padding: 20px 30px; text-align: center;
+    }
+    .about-image-badge .big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300; display: block; line-height: 1;
+    }
+    .about-image-badge .small {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+
+    .about-text {
+      background: var(--cream); padding: 80px 70px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-text .section-title {
+      font-size: clamp(2rem, 3.5vw, 3rem); color: var(--deep-green);
+      margin-bottom: 28px;
+    }
+    .about-text p {
+      font-weight: 300; line-height: 1.9;
+      color: var(--text-muted); margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .about-text p strong { color: var(--text-dark); font-weight: 500; }
+    .about-features {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px;
+    }
+    .about-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--sage);
+    }
+    .about-feature::before {
+      content: ''; width: 20px; height: 1px; background: var(--gold);
+    }
+
+    /* MENU PREVIEW */
+    .menu-preview {
+      background: var(--forest); padding: 100px 60px;
+    }
+    .menu-preview-header {
+      text-align: center; margin-bottom: 70px;
+    }
+    .menu-preview-header .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem); color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .menu-preview-header p {
+      color: var(--sage-light); font-weight: 300;
+      font-size: 0.9rem; max-width: 480px; margin: 0 auto;
+    }
+
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0; margin-bottom: 50px;
+      border: 1px solid rgba(201,168,76,0.3);
+      max-width: 560px; margin-left: auto; margin-right: auto; margin-bottom: 50px;
+    }
+    .menu-tab {
+      flex: 1; padding: 14px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--sage-light); background: none; border: none; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background: var(--gold); color: var(--deep-green);
+    }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px; max-width: 1100px; margin: 0 auto 50px;
+    }
+    .menu-card {
+      background: rgba(255,255,255,0.04); padding: 36px;
+      border: 1px solid rgba(201,168,76,0.12);
+      transition: all 0.3s; cursor: pointer;
+    }
+    .menu-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(201,168,76,0.35); }
+    .menu-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .menu-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 400; color: var(--cream);
+    }
+    .menu-card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--gold); white-space: nowrap; margin-left: 16px;
+    }
+    .menu-card-desc {
+      font-size: 0.82rem; line-height: 1.75; color: var(--sage-light); font-weight: 300;
+    }
+    .menu-card-tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 4px 10px; border: 1px solid rgba(201,168,76,0.3); color: var(--gold);
+    }
+    .menu-cta { text-align: center; }
+
+    /* GALLERY STRIP */
+    .gallery-strip {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 300px;
+      gap: 4px; overflow: hidden;
+    }
+    .gallery-item {
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-item:first-child { grid-row: 1 / 3; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,46,31,0.6) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      background: var(--cream); padding: 100px 60px; text-align: center;
+    }
+    .testimonials .section-title {
+      font-size: clamp(2rem, 3.5vw, 3rem); color: var(--deep-green);
+      margin-bottom: 60px;
+    }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px; max-width: 1000px; margin: 0 auto 50px;
+    }
+    .testimonial {
+      text-align: left; padding: 36px;
+      background: var(--warm-white);
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; font-weight: 300; color: var(--gold);
+      line-height: 0.5; margin-bottom: 20px; opacity: 0.4;
+    }
+    .testimonial p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic;
+      line-height: 1.8; color: var(--text-dark); margin-bottom: 20px;
+    }
+    .testimonial-author {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--sage);
+    }
+    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 12px; }
+
+    /* RESERVATION CTA */
+    .reservation-cta {
+      position: relative; overflow: hidden;
+      background:
+        linear-gradient(160deg, rgba(26,46,31,0.9), rgba(36,59,40,0.95)),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80') center/cover no-repeat;
+      padding: 100px 60px; text-align: center;
+    }
+    .reservation-cta .section-label { justify-content: center; }
+    .reservation-cta .section-label::before { display: block; }
+    .reservation-cta .section-title {
+      font-size: clamp(2.5rem, 5vw, 4rem); color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .reservation-cta p {
+      color: var(--sage-light); margin-bottom: 40px;
+      font-size: 0.95rem; font-weight: 300; max-width: 500px; margin-left: auto; margin-right: auto;
+    }
+
+    /* ────────────────────────────── MENU PAGE ────────────────────────────── */
+    .page-hero {
+      height: 44vh; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 60px;
+      background: linear-gradient(160deg, rgba(26,46,31,0.88), rgba(26,46,31,0.96)),
+        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1600&q=80') center/cover;
+    }
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-hero .section-label { justify-content: flex-start; }
+    .page-hero .section-label::before { display: none; }
+    .page-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300; color: var(--cream); line-height: 1;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--gold-light); }
+
+    .menu-full {
+      background: var(--warm-white); padding: 80px 60px;
+    }
+    .menu-section {
+      max-width: 1000px; margin: 0 auto 80px;
+    }
+    .menu-section-header {
+      display: flex; align-items: center; gap: 24px; margin-bottom: 40px;
+    }
+    .menu-section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--deep-green); white-space: nowrap;
+    }
+    .menu-section-header .line {
+      flex: 1; height: 1px; background: linear-gradient(to right, var(--gold), transparent);
+      opacity: 0.4;
+    }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 24px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+      gap: 20px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item-info { flex: 1; }
+    .menu-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 400; color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .menu-item-desc {
+      font-size: 0.82rem; color: var(--text-muted); font-weight: 300;
+      line-height: 1.7; max-width: 560px;
+    }
+    .menu-item-meta {
+      display: flex; gap: 8px; margin-top: 8px;
+    }
+    .menu-item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--gold-dark); white-space: nowrap; padding-top: 2px;
+    }
+    .menu-note {
+      text-align: center;
+      background: var(--deep-green); padding: 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic;
+      color: var(--sage-light); max-width: 700px; margin: 0 auto;
+    }
+
+    /* ────────────────────────────── GALLERY PAGE ────────────────────────────── */
+    .gallery-page-hero {
+      height: 44vh; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 60px;
+      background: linear-gradient(160deg, rgba(26,46,31,0.88), rgba(26,46,31,0.96)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80') center/cover;
+    }
+
+    .gallery-full { padding: 80px 60px; background: var(--warm-white); }
+    .gallery-masonry {
+      columns: 3; column-gap: 12px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .gallery-masonry-item {
+      break-inside: avoid; margin-bottom: 12px;
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-masonry-item img {
+      width: 100%; display: block;
+      transition: transform 0.6s ease;
+    }
+    .gallery-masonry-item:hover img { transform: scale(1.04); }
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(26,46,31,0.85), transparent);
+      padding: 24px 16px 12px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream); opacity: 0; transition: opacity 0.4s;
+    }
+    .gallery-masonry-item:hover .gallery-caption { opacity: 1; }
+
+    /* ────────────────────────────── RESERVE PAGE ────────────────────────────── */
+    .reserve-page {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .reserve-left {
+      background: var(--deep-green); padding: 100px 70px;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .reserve-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1000&q=80') center/cover no-repeat;
+      opacity: 0.15;
+    }
+    .reserve-left-content { position: relative; z-index: 2; }
+    .reserve-left .section-title {
+      font-size: clamp(2.5rem, 4vw, 3.5rem); color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .reserve-left p {
+      color: var(--sage-light); font-weight: 300;
+      line-height: 1.9; margin-bottom: 40px; font-size: 0.9rem;
+    }
+    .reserve-info-item {
+      display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px;
+    }
+    .reserve-icon {
+      width: 36px; height: 36px; border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1rem; flex-shrink: 0;
+    }
+    .reserve-info-item h4 {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 4px;
+    }
+    .reserve-info-item p {
+      font-size: 0.85rem; color: var(--sage-light); margin-bottom: 0;
+    }
+
+    .reserve-right {
+      background: var(--cream); padding: 100px 70px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .reserve-right h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--deep-green);
+      margin-bottom: 40px;
+    }
+
+    .form-group { margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    label {
+      display: block; font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 8px;
+    }
+    input, select, textarea {
+      width: 100%; padding: 14px 16px;
+      border: 1px solid rgba(36,59,40,0.2);
+      background: var(--warm-white);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.9rem; color: var(--text-dark);
+      outline: none; transition: all 0.3s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold); background: #fff;
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A6B50' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center;
+      padding-right: 40px;
+    }
+    .btn-submit {
+      width: 100%; padding: 18px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      background: var(--deep-green); color: var(--cream);
+      border: none; cursor: pointer; transition: all 0.3s;
+    }
+    .btn-submit:hover { background: var(--forest); transform: translateY(-2px); }
+    .form-note {
+      text-align: center; font-size: 0.75rem; color: var(--text-muted);
+      margin-top: 16px; font-weight: 300;
+    }
+    .success-msg {
+      display: none; text-align: center; padding: 40px;
+      background: rgba(74,107,80,0.1); border: 1px solid var(--sage);
+    }
+    .success-msg h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--deep-green); margin-bottom: 12px;
+    }
+    .success-msg p { color: var(--sage); font-weight: 300; }
+
+    /* ────────────────────────────── CONTACT PAGE ────────────────────────────── */
+    .contact-page {
+      background: var(--warm-white);
+    }
+    .contact-hero {
+      height: 40vh;
+      background: linear-gradient(160deg, rgba(26,46,31,0.92), rgba(26,46,31,0.98)),
+        url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1600&q=80') center/cover;
+      display: flex; align-items: flex-end; padding: 60px;
+    }
+    .contact-body {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    }
+    .contact-info {
+      background: var(--deep-green); padding: 80px 70px;
+    }
+    .contact-info .section-title {
+      font-size: 2rem; color: var(--cream); margin-bottom: 40px;
+    }
+    .contact-detail {
+      margin-bottom: 36px;
+    }
+    .contact-detail h4 {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .contact-detail p, .contact-detail a {
+      color: var(--sage-light); font-weight: 300; font-size: 0.9rem;
+      line-height: 1.8; text-decoration: none;
+    }
+    .contact-detail a:hover { color: var(--cream); }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .hours-table td {
+      padding: 6px 0; font-size: 0.85rem; font-weight: 300;
+      color: var(--sage-light); border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hours-table td:first-child { color: var(--cream); padding-right: 24px; }
+
+    .social-links { display: flex; gap: 12px; margin-top: 12px; }
+    .social-link {
+      width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 0.75rem;
+      text-decoration: none; font-weight: 700; font-family: 'Tenor Sans', sans-serif;
+      transition: all 0.3s;
+    }
+    .social-link:hover { background: var(--gold); color: var(--deep-green); }
+
+    .contact-map {
+      background: var(--forest);
+    }
+    .map-placeholder {
+      height: 100%;
+      background: linear-gradient(135deg, var(--forest) 0%, var(--deep-green) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 60px; text-align: center; min-height: 500px;
+      position: relative; overflow: hidden;
+    }
+    .map-grid {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image: linear-gradient(var(--gold) 1px, transparent 1px), linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .map-pin {
+      width: 60px; height: 60px; border: 2px solid var(--gold);
+      border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 30px; position: relative;
+      animation: pinBounce 2s ease-in-out infinite;
+    }
+    @keyframes pinBounce {
+      0%,100% { transform: rotate(-45deg) translateY(0); }
+      50% { transform: rotate(-45deg) translateY(-8px); }
+    }
+    .map-pin::after {
+      content: '✦'; transform: rotate(45deg); color: var(--gold); font-size: 1.2rem;
+    }
+    .map-placeholder h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300; color: var(--cream);
+      margin-bottom: 8px; position: relative;
+    }
+    .map-placeholder p {
+      color: var(--sage-light); font-size: 0.85rem; position: relative;
+      margin-bottom: 24px;
+    }
+    .map-directions {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--deep-green); background: var(--gold);
+      padding: 12px 28px; text-decoration: none; transition: all 0.3s;
+      position: relative;
+    }
+    .map-directions:hover { background: var(--gold-light); }
+
+    /* ────────────────────────────── FOOTER ────────────────────────────── */
+    footer {
+      background: var(--charcoal); padding: 70px 60px 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 50px; margin-bottom: 60px;
+    }
+    .footer-brand .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; color: var(--gold);
+      margin-bottom: 16px; letter-spacing: 0.1em;
+    }
+    .footer-brand .logo em { font-style: italic; color: var(--cream); }
+    .footer-brand p {
+      font-size: 0.82rem; color: rgba(255,255,255,0.4);
+      line-height: 1.8; font-weight: 300; max-width: 260px;
+    }
+    .footer-col h4 {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .footer-col a, .footer-col p {
+      display: block; color: rgba(255,255,255,0.45);
+      font-size: 0.82rem; font-weight: 300; text-decoration: none;
+      margin-bottom: 10px; line-height: 1.6; cursor: pointer;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem; color: rgba(255,255,255,0.25);
+      font-family: 'Tenor Sans', sans-serif; letter-spacing: 0.1em;
+    }
+
+    /* ────────────────────────────── LIGHTBOX ────────────────────────────── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 85vh; object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 32px;
+      font-size: 2rem; color: var(--cream); cursor: pointer; background: none; border: none;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ────────────────────────────── TOAST ────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 32px; right: 32px; z-index: 9998;
+      background: var(--deep-green); color: var(--cream);
+      padding: 18px 28px; border-left: 3px solid var(--gold);
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      transform: translateX(200px); opacity: 0;
+      transition: all 0.4s ease; pointer-events: none;
+    }
+    .toast.show { transform: translateX(0); opacity: 1; }
+
+    /* ────────────────────────────── RESPONSIVE ────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links, .nav-reserve { display: none; }
+      .hamburger { display: flex; }
+
+      .about-section { grid-template-columns: 1fr; }
+      .about-text { padding: 60px 32px; }
+      .about-image { height: 340px; }
+
+      .reserve-page { grid-template-columns: 1fr; }
+      .reserve-left { padding: 60px 32px; }
+      .reserve-right { padding: 60px 32px; }
+
+      .contact-body { grid-template-columns: 1fr; }
+      .contact-info { padding: 60px 32px; }
+      .map-placeholder { min-height: 300px; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-masonry { columns: 2; }
+      .intro-strip { flex-direction: column; padding: 40px 32px; }
+      .intro-strip-divider { display: none; }
+      .gallery-strip { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: auto; grid-column: 1 / 3; height: 280px; }
+      .gallery-item { height: 200px; }
+
+      .menu-preview { padding: 70px 24px; }
+      .menu-full { padding: 60px 24px; }
+      .gallery-full { padding: 60px 24px; }
+      .testimonials { padding: 70px 24px; }
+      .reservation-cta { padding: 70px 24px; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .gallery-masonry { columns: 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .menu-tabs { flex-wrap: wrap; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="showPage('home')">The Palm <span>Terrace</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active-link" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('menu')" id="nav-menu">Menu</a></li>
+    <li><a onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+    <li><a onclick="showPage('reserve')" id="nav-reserve-link">Reservations</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <button class="nav-reserve" onclick="showPage('reserve')">Reserve a Table</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('home');toggleMenu()">Home</a>
+  <a onclick="showPage('menu');toggleMenu()">Menu</a>
+  <a onclick="showPage('gallery');toggleMenu()">Gallery</a>
+  <a onclick="showPage('reserve');toggleMenu()">Reservations</a>
+  <a onclick="showPage('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- ═══════════════════ HOME PAGE ═══════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Midrand's Finest Dining Experience</div>
+      <h1 class="hero-title">The Palm<br><em>Terrace</em></h1>
+      <p class="hero-subtitle">Where every meal becomes a memory</p>
+      <p class="hero-location">📍 Midrand, Gauteng, South Africa</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showPage('reserve')">Reserve a Table</button>
+        <button class="btn-outline" onclick="showPage('menu')">Explore the Menu</button>
+      </div>
+    </div>
+    <div class="hero-scroll" onclick="document.querySelector('.intro-strip').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="intro-strip">
+    <div class="intro-strip-item">
+      <div class="num">12+</div>
+      <div class="lbl">Years of Excellence</div>
+    </div>
+    <div class="intro-strip-divider"></div>
+    <div class="intro-strip-item">
+      <div class="num">48</div>
+      <div class="lbl">Signature Dishes</div>
+    </div>
+    <div class="intro-strip-divider"></div>
+    <div class="intro-strip-item">
+      <div class="num">200+</div>
+      <div class="lbl">Covers Available</div>
+    </div>
+    <div class="intro-strip-divider"></div>
+    <div class="intro-strip-item">
+      <div class="num">★ 4.9</div>
+      <div class="lbl">Guest Rating</div>
+    </div>
+  </div>
+
+  <section class="about-section">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=900&q=80" alt="Restaurant ambience"/>
+      <div class="about-image-badge">
+        <span class="big">Est.</span>
+        <span class="small">2013</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title" style="font-size:clamp(2rem,3.5vw,3rem);color:var(--deep-green);margin-bottom:28px">
+        A sanctuary of taste<br>in the heart of Midrand
+      </h2>
+      <p>
+        Nestled in the vibrant heart of Midrand, <strong>The Palm Terrace</strong> was born from a vision to create more than just a restaurant — a destination where <strong>exceptional cuisine</strong> meets warm South African hospitality.
+      </p>
+      <p>
+        Our chefs draw inspiration from local seasonal produce and global culinary traditions, crafting dishes that honour our heritage while embracing the world. Every plate tells a story, every sip evokes an emotion.
+      </p>
+      <p>
+        Whether you're celebrating life's milestones or simply savouring a mid-week escape, The Palm Terrace promises an <strong>unforgettable experience</strong> in a setting of understated elegance.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">Al Fresco Terrace Dining</div>
+        <div class="about-feature">Private Event Hosting</div>
+        <div class="about-feature">Curated Wine Selection</div>
+        <div class="about-feature">Locally Sourced Ingredients</div>
+        <div class="about-feature">Chef's Tasting Menu</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-preview">
+    <div class="menu-preview-header">
+      <div class="section-label" style="justify-content:center">A Taste of Our Offerings</div>
+      <h2 class="section-title" style="font-size:clamp(2rem,4vw,3rem);color:var(--cream);margin-bottom:16px">
+        Crafted with <em style="color:var(--gold-light)">Passion</em>
+      </h2>
+      <p>Seasonal menus that celebrate the finest local and international ingredients</p>
+    </div>
+
+    <div class="menu-tabs" id="home-tabs">
+      <button class="menu-tab active" onclick="switchTab('starters')">Starters</button>
+      <button class="menu-tab" onclick="switchTab('mains')">Mains</button>
+      <button class="menu-tab" onclick="switchTab('desserts')">Desserts</button>
+    </div>
+
+    <div class="menu-grid" id="menu-preview-grid"></div>
+
+    <div class="menu-cta">
+      <button class="btn-outline" style="color:var(--gold);border-color:var(--gold)" onclick="showPage('menu')">View Full Menu</button>
+    </div>
+  </section>
+
+  <section class="gallery-strip">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Signature dish"/>
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Restaurant interior"/>
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Dining experience"/>
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Bar area"/>
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Terrace seating"/>
+      <div class="gallery-item-overlay"></div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="section-label" style="justify-content:center">What Our Guests Say</div>
+    <h2 class="section-title" style="font-size:clamp(2rem,3.5vw,3rem);color:var(--deep-green);margin-bottom:60px">
+      Stories from Our Table
+    </h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>The ambiance alone is worth the visit — but then the food arrives and you completely forget everything else. The springbok tartare was revelatory.</p>
+        <div class="testimonial-author">— Lerato M. · Sandton</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>We held our anniversary dinner here and the staff made us feel like royalty. The chef even came out to greet us. Simply magnificent service and food.</p>
+        <div class="testimonial-author">— James & Claire W. · Pretoria</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>As a food critic, I rarely use superlatives. The Palm Terrace earned every one. The tasting menu is among the best I've experienced in Gauteng.</p>
+        <div class="testimonial-author">— Sipho K. · Food & Wine SA</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reservation-cta">
+    <div class="section-label">Experience It Yourself</div>
+    <h2 class="section-title">Join Us for an<br><em style="color:var(--gold-light)">Unforgettable Evening</em></h2>
+    <p>Tables fill quickly. We recommend booking at least 48 hours in advance to secure your preferred time.</p>
+    <button class="btn-primary" onclick="showPage('reserve')">Make a Reservation</button>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ═══════════════════ MENU PAGE ═══════════════════ -->
+<div class="page" id="page-menu">
+  <div class="page-hero" style="padding-top:80px">
+    <div class="page-hero-content">
+      <div class="section-label">Our Offerings</div>
+      <h1>The <em>Menu</em></h1>
+    </div>
+  </div>
+
+  <div class="menu-full">
+
+    <div class="menu-section">
+      <div class="menu-section-header">
+        <h2>Starters & Sharing</h2>
+        <div class="line"></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Springbok Tartare</div>
+          <div class="menu-item-desc">Free-range springbok, cured egg yolk, truffle oil, pickled shallots, crispy capers, sourdough crostini</div>
+          <div class="menu-item-meta"><span class="tag">Chef's Pick</span></div>
+        </div>
+        <div class="menu-item-price">R 185</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Seared Scallops</div>
+          <div class="menu-item-desc">Hand-dived scallops, cauliflower purée, crispy pancetta, pea shoots, lemon beurre blanc</div>
+        </div>
+        <div class="menu-item-price">R 210</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Biltong & Cheese Board</div>
+          <div class="menu-item-desc">Selection of artisan South African biltong, aged cheddar, camembert, quince jelly, house-made crackers</div>
+          <div class="menu-item-meta"><span class="tag">To Share</span><span class="tag">Local</span></div>
+        </div>
+        <div class="menu-item-price">R 245</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Butternut Velouté</div>
+          <div class="menu-item-desc">Slow-roasted Karoo butternut, coconut cream, toasted pepitas, chilli oil, micro herbs</div>
+          <div class="menu-item-meta"><span class="tag">Vegan</span></div>
+        </div>
+        <div class="menu-item-price">R 125</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Prawn Tempura</div>
+          <div class="menu-item-desc">Tiger prawns, light tempura batter, wakame salad, yuzu aioli, chilli jam</div>
+        </div>
+        <div class="menu-item-price">R 195</div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-section-header">
+        <h2>Main Courses</h2>
+        <div class="line"></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Grilled Karoo Lamb Rack</div>
+          <div class="menu-item-desc">French-trimmed rack, rosemary jus, roasted root vegetables, dauphinoise potato, mint gremolata</div>
+          <div class="menu-item-meta"><span class="tag">Signature</span><span class="tag">Chef's Pick</span></div>
+        </div>
+        <div class="menu-item-price">R 395</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Beef Fillet Rossini</div>
+          <div class="menu-item-desc">300g grain-fed beef fillet, seared foie gras, Madeira truffle sauce, pomme purée, seasonal greens</div>
+          <div class="menu-item-meta"><span class="tag">Signature</span></div>
+        </div>
+        <div class="menu-item-price">R 480</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pan-roasted Kingklip</div>
+          <div class="menu-item-desc">South African kingklip, saffron risotto, fennel confit, crispy capers, tomato concassé, herb oil</div>
+          <div class="menu-item-meta"><span class="tag">Gluten Free</span></div>
+        </div>
+        <div class="menu-item-price">R 310</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Spiced Kudu Loin</div>
+          <div class="menu-item-desc">Karoo kudu, Cape Malay spice rub, sweet potato fondant, pickled cucumber, coriander yoghurt</div>
+          <div class="menu-item-meta"><span class="tag">Local Game</span></div>
+        </div>
+        <div class="menu-item-price">R 355</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Garden Harvest Risotto</div>
+          <div class="menu-item-desc">Wild mushroom & asparagus risotto, aged parmesan, truffle oil, hazelnut crumble</div>
+          <div class="menu-item-meta"><span class="tag">Vegetarian</span></div>
+        </div>
+        <div class="menu-item-price">R 245</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Half Springbok Shank</div>
+          <div class="menu-item-desc">Slow-braised in red wine, creamy mielie pap, gremolata, market vegetables, red wine jus</div>
+          <div class="menu-item-meta"><span class="tag">Local</span></div>
+        </div>
+        <div class="menu-item-price">R 320</div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-section-header">
+        <h2>Desserts</h2>
+        <div class="line"></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Malva Pudding</div>
+          <div class="menu-item-desc">Classic South African malva, warm apricot sauce, Amarula custard, toasted almond praline</div>
+          <div class="menu-item-meta"><span class="tag">South African Classic</span></div>
+        </div>
+        <div class="menu-item-price">R 115</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Chocolate Fondant</div>
+          <div class="menu-item-desc">Valrhona 70% dark chocolate, salted caramel centre, vanilla bean ice cream, honeycomb</div>
+          <div class="menu-item-meta"><span class="tag">Chef's Pick</span></div>
+        </div>
+        <div class="menu-item-price">R 130</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Lemon Tart</div>
+          <div class="menu-item-desc">Citrus curd in a buttery shell, Italian meringue, freeze-dried raspberries, lemon gel</div>
+        </div>
+        <div class="menu-item-price">R 105</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Cheese Selection</div>
+          <div class="menu-item-desc">Three South African artisan cheeses, seasonal fruit preserve, candied walnuts, water biscuits</div>
+        </div>
+        <div class="menu-item-price">R 145</div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-section-header">
+        <h2>Beverages</h2>
+        <div class="line"></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Sommelier's Wine Flight</div>
+          <div class="menu-item-desc">Four curated pours paired with seasonal menu highlights — ask your server for today's selection</div>
+          <div class="menu-item-meta"><span class="tag">Seasonal</span></div>
+        </div>
+        <div class="menu-item-price">R 295</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Signature Palm Cocktail</div>
+          <div class="menu-item-desc">Hendrick's gin, elderflower, cucumber, lime, tonic water, fresh mint</div>
+        </div>
+        <div class="menu-item-price">R 125</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Cape Sparkling</div>
+          <div class="menu-item-desc">Méthode Cap Classique, Franschhoek Valley — glass or bottle available</div>
+        </div>
+        <div class="menu-item-price">R 85 / R 395</div>
+      </div>
+    </div>
+
+    <div class="menu-note">
+      All prices are inclusive of VAT. An optional 12.5% service charge will be added to tables of 8 or more. 
+      Please inform your server of any dietary requirements or allergies prior to ordering.
+      Our kitchen handles nuts, gluten, dairy, and shellfish.
+    </div>
+
+  </div>
+</div><!-- /page-menu -->
+
+<!-- ═══════════════════ GALLERY PAGE ═══════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="gallery-page-hero" style="padding-top:80px">
+    <div class="page-hero-content">
+      <div class="section-label">Visual Journey</div>
+      <h1>Our <em>Gallery</em></h1>
+    </div>
+  </div>
+
+  <div class="gallery-full">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="section-label" style="justify-content:center">Moments at The Palm Terrace</div>
+      <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.8rem);color:var(--deep-green)">A Feast for the Eyes</h2>
+    </div>
+
+    <div class="gallery-masonry" id="gallery-masonry">
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Signature dish"/>
+        <div class="gallery-caption">Signature Creations</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant"/>
+        <div class="gallery-caption">Dining Room</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Interior"/>
+        <div class="gallery-caption">The Interior</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Bar"/>
+        <div class="gallery-caption">The Palm Bar</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Terrace"/>
+        <div class="gallery-caption">Garden Terrace</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Food"/>
+        <div class="gallery-caption">Chef's Specials</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Fine dining"/>
+        <div class="gallery-caption">Fine Dining</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" alt="Cocktails"/>
+        <div class="gallery-caption">Cocktail Hour</div>
+      </div>
+      <div class="gallery-masonry-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Grill"/>
+        <div class="gallery-caption">From the Grill</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-gallery -->
+
+<!-- ═══════════════════ RESERVATION PAGE ═══════════════════ -->
+<div class="page" id="page-reserve" style="padding-top:80px">
+  <div class="reserve-page">
+    <div class="reserve-left">
+      <div class="reserve-left-content">
+        <div class="section-label">Dine With Us</div>
+        <h2 class="section-title">Reserve Your<br><em style="color:var(--gold-light)">Table</em></h2>
+        <p>Every great meal begins with a reservation. Secure your spot at Midrand's most sought-after dining destination and let us take care of the rest.</p>
+
+        <div class="reserve-info-item">
+          <div class="reserve-icon">🕐</div>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>Monday – Friday: 12:00 – 22:00<br>Saturday: 11:00 – 23:00<br>Sunday: 11:00 – 20:00</p>
+          </div>
+        </div>
+        <div class="reserve-info-item">
+          <div class="reserve-icon">📞</div>
+          <div>
+            <h4>Phone Reservations</h4>
+            <p>+27 (11) 312 4567<br>Reservations team: Mon–Sun 09:00–18:00</p>
+          </div>
+        </div>
+        <div class="reserve-info-item">
+          <div class="reserve-icon">✉️</div>
+          <div>
+            <h4>Email Us</h4>
+            <p>reservations@thepalmterrace.co.za</p>
+          </div>
+        </div>
+        <div class="reserve-info-item">
+          <div class="reserve-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>12 Palm Boulevard, Midrand<br>Gauteng, 1685</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reserve-right">
+      <h2>Make a Reservation</h2>
+      <div id="reservation-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Lerato"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Molefe"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="you@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+27 82 000 0000"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="res-date"/>
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select id="res-time">
+              <option value="">Select a time</option>
+              <option>12:00</option><option>12:30</option><option>13:00</option>
+              <option>13:30</option><option>14:00</option><option>18:00</option>
+              <option>18:30</option><option>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option><option>21:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select id="guests">
+              <option>1 Guest</option><option>2 Guests</option>
+              <option>3 Guests</option><option>4 Guests</option>
+              <option>5 Guests</option><option>6 Guests</option>
+              <option>7+ Guests (large party)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion (Optional)</label>
+            <select id="occasion">
+              <option value="">No special occasion</option>
+              <option>Birthday</option><option>Anniversary</option>
+              <option>Business Dinner</option><option>Proposal</option>
+              <option>Other Celebration</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests or Dietary Requirements</label>
+          <textarea id="notes" placeholder="Allergies, seating preferences, accessibility needs..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitReservation()">Confirm Reservation</button>
+        <p class="form-note">You will receive a confirmation email within 2 hours. Cancellations require 24 hours' notice.</p>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <div style="font-size:2rem;margin-bottom:12px">🌴</div>
+        <h3>Reservation Received!</h3>
+        <p>Thank you — we've received your reservation request and will confirm via email within 2 hours. We look forward to welcoming you to The Palm Terrace.</p>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-reserve -->
+
+<!-- ═══════════════════ CONTACT PAGE ═══════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero" style="padding-top:80px">
+    <div class="page-hero-content">
+      <div class="section-label">Get in Touch</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5rem);font-weight:300;color:var(--cream)">Contact <em style="color:var(--gold-light);font-style:italic">Us</em></h1>
+    </div>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-info">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title" style="color:var(--cream);margin-bottom:40px;font-size:2rem">We'd Love to<br>Hear From You</h2>
+
+      <div class="contact-detail">
+        <h4>Address</h4>
+        <p>12 Palm Boulevard<br>Midrand, Gauteng 1685<br>South Africa</p>
+      </div>
+      <div class="contact-detail">
+        <h4>Phone</h4>
+        <a href="tel:+27113124567">+27 (11) 312 4567</a>
+      </div>
+      <div class="contact-detail">
+        <h4>Email</h4>
+        <a href="mailto:info@thepalmterrace.co.za">info@thepalmterrace.co.za</a><br>
+        <a href="mailto:reservations@thepalmterrace.co.za">reservations@thepalmterrace.co.za</a>
+      </div>
+      <div class="contact-detail">
+        <h4>Opening Hours</h4>
+        <table class="hours-table">
+          <tr><td>Monday – Thursday</td><td>12:00 – 22:00</td></tr>
+          <tr><td>Friday</td><td>12:00 – 23:00</td></tr>
+          <tr><td>Saturday</td><td>11:00 – 23:00</td></tr>
+          <tr><td>Sunday</td><td>11:00 – 20:00</td></tr>
+          <tr><td>Public Holidays</td><td>11:00 – 21:00</td></tr>
+        </table>
+      </div>
+      <div class="contact-detail">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a class="social-link" href="#" title="Instagram">IG</a>
+          <a class="social-link" href="#" title="Facebook">FB</a>
+          <a class="social-link" href="#" title="TripAdvisor">TA</a>
+          <a class="social-link" href="#" title="WhatsApp">WA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-map">
+      <div class="map-placeholder">
+        <div class="map-grid"></div>
+        <div class="map-pin"></div>
+        <h3>The Palm Terrace</h3>
+        <p>12 Palm Boulevard, Midrand</p>
+        <a class="map-directions" href="https://maps.google.com/?q=Midrand+Gauteng+South+Africa" target="_blank">Get Directions ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--cream);padding:80px 60px;text-align:center">
+    <div class="section-label" style="justify-content:center">Private Events & Functions</div>
+    <h2 class="section-title" style="font-size:clamp(2rem,3.5vw,3rem);color:var(--deep-green);margin-bottom:20px">Hosting a Special Occasion?</h2>
+    <p style="color:var(--text-muted);font-weight:300;max-width:580px;margin:0 auto 40px;line-height:1.9;font-size:0.95rem">
+      From intimate birthday dinners to corporate functions and wedding receptions, our dedicated events team will craft a bespoke experience for your group. Contact us for a personalised quote.
+    </p>
+    <button class="btn-primary" onclick="document.getElementById('contact-form-section').scrollIntoView({behavior:'smooth'})">Enquire About Events</button>
+  </div>
+
+  <div style="background:var(--warm-white);padding:80px 60px;max-width:700px;margin:0 auto" id="contact-form-section">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--deep-green);margin-bottom:36px">Send Us a Message</h2>
+    <div id="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" id="cname" placeholder="Full name"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="cemail" placeholder="your@email.com"/></div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="csubject">
+          <option>General Enquiry</option>
+          <option>Private Event Booking</option>
+          <option>Feedback</option>
+          <option>Media & Press</option>
+          <option>Career Opportunities</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="cmessage" style="min-height:140px" placeholder="Tell us how we can help..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitContact()">Send Message</button>
+    </div>
+    <div id="contact-success" style="display:none;text-align:center;padding:40px;background:rgba(74,107,80,0.08);border:1px solid var(--sage)">
+      <div style="font-size:2rem;margin-bottom:12px">✉️</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--deep-green);margin-bottom:12px">Message Sent!</h3>
+      <p style="color:var(--sage);font-weight:300">We'll get back to you within one business day. Thank you for reaching out to The Palm Terrace.</p>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+<!-- FOOTER (shown on all pages) -->
+<footer id="main-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">The Palm <em>Terrace</em></div>
+      <p>Fine dining in the heart of Midrand. Where exceptional food, warm hospitality, and beautiful surroundings come together to create unforgettable memories.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('menu')">Menu</a>
+      <a onclick="showPage('gallery')">Gallery</a>
+      <a onclick="showPage('reserve')">Reservations</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>12 Palm Boulevard<br>Midrand, Gauteng 1685</p>
+      <p style="margin-top:8px">+27 (11) 312 4567</p>
+      <p>info@thepalmterrace.co.za</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Mon–Thu: 12:00–22:00</p>
+      <p>Fri: 12:00–23:00</p>
+      <p>Sat: 11:00–23:00</p>
+      <p>Sun: 11:00–20:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Palm Terrace Restaurant. Midrand, South Africa. All rights reserved.</p>
+    <p>Crafted with care · Midrand's finest dining</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="Gallery image"/>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── PAGE NAVIGATION ──
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-link'));
+    const navEl = document.getElementById('nav-' + (name === 'reserve' ? 'reserve-link' : name));
+    if (navEl) navEl.classList.add('active-link');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── HAMBURGER ──
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── MENU TAB DATA ──
+  const menuData = {
+    starters: [
+      { name: 'Springbok Tartare', desc: 'Free-range springbok, cured egg yolk, truffle oil, pickled shallots, sourdough crostini', price: 'R 185', tags: ["Chef's Pick"] },
+      { name: 'Seared Scallops', desc: 'Hand-dived scallops, cauliflower purée, crispy pancetta, pea shoots, lemon beurre blanc', price: 'R 210', tags: [] },
+      { name: 'Butternut Velouté', desc: 'Slow-roasted Karoo butternut, coconut cream, toasted pepitas, chilli oil, micro herbs', price: 'R 125', tags: ['Vegan'] },
+      { name: 'Prawn Tempura', desc: 'Tiger prawns, light tempura batter, wakame salad, yuzu aioli, chilli jam', price: 'R 195', tags: [] },
+    ],
+    mains: [
+      { name: 'Grilled Karoo Lamb Rack', desc: 'French-trimmed rack, rosemary jus, dauphinoise potato, mint gremolata', price: 'R 395', tags: ['Signature'] },
+      { name: 'Beef Fillet Rossini', desc: '300g grain-fed beef fillet, seared foie gras, Madeira truffle sauce, pomme purée', price: 'R 480', tags: ['Signature'] },
+      { name: 'Pan-roasted Kingklip', desc: 'South African kingklip, saffron risotto, fennel confit, tomato concassé', price: 'R 310', tags: ['Gluten Free'] },
+      { name: 'Garden Harvest Risotto', desc: 'Wild mushroom & asparagus risotto, aged parmesan, truffle oil, hazelnut crumble', price: 'R 245', tags: ['Vegetarian'] },
+    ],
+    desserts: [
+      { name: 'Malva Pudding', desc: 'Classic South African malva, warm apricot sauce, Amarula custard, almond praline', price: 'R 115', tags: ['SA Classic'] },
+      { name: 'Chocolate Fondant', desc: 'Valrhona 70% dark chocolate, salted caramel centre, vanilla bean ice cream, honeycomb', price: 'R 130', tags: ["Chef's Pick"] },
+      { name: 'Lemon Tart', desc: 'Citrus curd in a buttery shell, Italian meringue, freeze-dried raspberries, lemon gel', price: 'R 105', tags: [] },
+      { name: 'Cheese Selection', desc: 'Three South African artisan cheeses, seasonal fruit preserve, candied walnuts, crackers', price: 'R 145', tags: [] },
+    ]
+  };
+
+  function switchTab(cat) {
+    document.querySelectorAll('#home-tabs .menu-tab').forEach((t, i) => {
+      t.classList.toggle('active', ['starters','mains','desserts'][i] === cat);
+    });
+    renderPreview(cat);
+  }
+
+  function renderPreview(cat) {
+    const grid = document.getElementById('menu-preview-grid');
+    grid.innerHTML = menuData[cat].map(item => `
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="menu-card-name">${item.name}</div>
+          <div class="menu-card-price">${item.price}</div>
+        </div>
+        <div class="menu-card-desc">${item.desc}</div>
+        ${item.tags.length ? `<div class="menu-card-tags">${item.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>` : ''}
+      </div>
+    `).join('');
+  }
+  renderPreview('starters');
+
+  // ── LIGHTBOX ──
+  function openLightbox(el) {
+    const src = el.querySelector('img').src;
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  // ── RESERVATION FORM ──
+  function submitReservation() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const date = document.getElementById('res-date').value;
+    const time = document.getElementById('res-time').value;
+    if (!fname || !email || !date || !time) {
+      showToast('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('reservation-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    showToast('Reservation received! Check your email.');
+  }
+
+  // ── CONTACT FORM ──
+  function submitContact() {
+    const name = document.getElementById('cname').value.trim();
+    const email = document.getElementById('cemail').value.trim();
+    const msg = document.getElementById('cmessage').value.trim();
+    if (!name || !email || !msg) {
+      showToast('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('contact-success').style.display = 'block';
+    showToast('Message sent!');
+  }
+
+  // ── SET MIN DATE FOR RESERVATIONS ──
+  const dateInput = document.getElementById('res-date');
+  const today = new Date(); today.setDate(today.getDate() + 1);
+  dateInput.min = today.toISOString().split('T')[0];
+</script>
+
+</body>
+</html>
